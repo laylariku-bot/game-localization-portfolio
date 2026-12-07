@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LQA Portfolio</title>
+<meta name="description" content="Simplified Chinese Localization QA Specialist based in Osaka, Japan. Credits include Sony Interactive Entertainment, Suda51, and Kazutaka Kodaka titles. Specialized in narrative LQA, character voice review, and cross-language QA (JP/EN/ZH). Available for freelance and remote contract work.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --mid: #555;
+    --light: #999;
+    --rule: #e0e0e0;
+    --accent: #2a4a7f;
+    --bg: #fafaf8;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 40px;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 48px;
+    justify-content: flex-end;
+  }
+
+  .lang-btn {
+    padding: 6px 16px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    color: var(--mid);
+  }
+
+  .lang-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .header {
+    border-top: 2px solid var(--ink);
+    padding-top: 32px;
+    margin-bottom: 32px;
+  }
+
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .header .role {
+    font-size: 14px;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+  }
+
+  .header-contact {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contact-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+  }
+
+  .contact-sep {
+    color: var(--light);
+    font-size: 13px;
+  }
+
+  .contact-email {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--mid);
+    letter-spacing: 0.02em;
+  }
+
+  .header-meta {
+    margin-top: 16px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .meta-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .summary { margin-bottom: 36px; }
+
+  .summary p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--mid);
+    max-width: 640px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .metric-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--mid);
+    padding: 4px 0;
+  }
+
+  .metric-check {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--rule);
+    color: var(--mid);
+    background: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .employment-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: start;
+    padding-bottom: 16px;
+  }
+
+  .employment-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .employment-company {
+    font-size: 13px;
+    color: var(--mid);
+    margin-top: 2px;
+  }
+
+  .employment-period {
+    font-size: 12px;
+    color: var(--light);
+    white-space: nowrap;
+  }
+
+  .employment-bullets {
+    margin-top: 10px;
+    grid-column: 1 / -1;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .employment-bullets li {
+    font-size: 13px;
+    color: var(--mid);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .employment-bullets li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--light);
+  }
+
+  /* Availability */
+  .availability-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .avail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .avail-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .avail-value {
+    font-size: 14px;
+    color: var(--mid);
+  }
+
+  /* Philosophy */
+  .philosophy p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--mid);
+    max-width: 640px;
+  }
+
+  .philosophy-points {
+    margin-top: 16px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .philosophy-points li {
+    font-size: 14px;
+    color: var(--mid);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  .philosophy-points li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  section { margin-bottom: 52px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .credits { width: 100%; border-collapse: collapse; }
+
+  .credits th {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    text-align: left;
+    padding: 0 0 10px 0;
+    font-weight: 400;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .credits td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    font-size: 14px;
+  }
+
+  .credits td:first-child {
+    font-weight: 500;
+    width: 34%;
+    padding-right: 16px;
+  }
+
+  .credits td:nth-child(2) {
+    color: var(--mid);
+    width: 36%;
+    padding-right: 16px;
+  }
+
+  .credits td:last-child {
+    color: var(--mid);
+    font-size: 13px;
+  }
+
+  .credit-note {
+    display: inline-block;
+    background: #eef2f8;
+    color: var(--accent);
+    font-size: 11px;
+    padding: 2px 8px;
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  .case {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .case:last-child { border-bottom: none; }
+
+  .case-project {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 6px;
+  }
+
+  .case h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .case-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  .case-block-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 8px;
+  }
+
+  .case-block p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  .comparison {
+    margin-top: 16px;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 18px 20px;
+  }
+
+  .comparison-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+
+  .comparison-row:last-child { border-bottom: none; }
+
+  .comparison-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    padding-top: 2px;
+  }
+
+  .comparison-tag.revised {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .outcome {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #eef2f8;
+    font-size: 13px;
+    color: var(--accent);
+    border-left: 2px solid var(--accent);
+  }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .lang-item {
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--rule);
+  }
+
+  .lang-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  .lang-level {
+    font-size: 12px;
+    color: var(--light);
+  }
+
+  .en-content, .ja-content { display: none; }
+  .en-content.visible, .ja-content.visible { display: block; }
+
+  @media (max-width: 600px) {
+    .page { padding: 32px 20px; }
+    .case-body { grid-template-columns: 1fr; }
+    .lang-grid { grid-template-columns: 1fr 1fr; }
+    .metrics-grid { grid-template-columns: 1fr; }
+    .availability-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 30px; }
+    .header-meta { gap: 20px; }
+  }
+
+  @media print {
+    .lang-toggle { display: none; }
+    .page { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="showLang('en')">English</button>
+    <button class="lang-btn" onclick="showLang('ja')">日本語</button>
+  </div>
+
+  <!-- ===== ENGLISH ===== -->
+  <div class="en-content visible">
+
+    <header class="header">
+      <div class="header-label">Localization QA Portfolio</div>
+      <h1>Simplified Chinese<br>Localization QA Specialist</h1>
+      <div class="role">Narrative LQA · Character Voice Review · Cross-language QA (JP/EN/ZH)</div>
+      <div class="header-contact">
+        <span class="contact-name">Lu Linglan</span>
+        <span class="contact-sep">·</span>
+        <span class="contact-email">layla.riku@gmail.com</span>
+      </div>
+      <div class="header-meta">
+        <div class="meta-item">
+          <span class="meta-label">Languages</span>
+          <span class="meta-value">ZH · JA · EN</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Japanese</span>
+          <span class="meta-value">JLPT N1</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Based in</span>
+          <span class="meta-value">Osaka, Japan</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Credits</span>
+          <span class="meta-value">3 Published Titles</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="section-label">Professional Summary</div>
+      <p>Simplified Chinese Localization QA specialist based in Osaka, Japan, with credits on narrative-driven console titles including a Sony Interactive Entertainment release. Specialized in character voice consistency, style-guide compliance, and cross-language review (JP→EN→ZH). Experienced working within Japanese localization production pipelines, collaborating with project leads and cross-language teams on commercial game titles.</p>
+    </section>
+
+    <section>
+      <div class="section-label">Highlights</div>
+      <div class="metrics-grid">
+        <div class="metric-item"><span class="metric-check">✓</span>1,500+ language issues filed across commercial projects</div>
+        <div class="metric-item"><span class="metric-check">✓</span>85%+ of team's accepted issues on SAROS (SIE)</div>
+        <div class="metric-item"><span class="metric-check">✓</span>Sole reviewer for full main scenario on Romeo is a Deadman</div>
+        <div class="metric-item"><span class="metric-check">✓</span>Credited on a Sony Interactive Entertainment title</div>
+        <div class="metric-item"><span class="metric-check">✓</span>Credited on titles directed by Kazutaka Kodaka and Suda51</div>
+        <div class="metric-item"><span class="metric-check">✓</span>Cross-language review capability (JP / EN / ZH)</div>
+        <div class="metric-item"><span class="metric-check">✓</span>Character voice and narrative tone specialist</div>
+        <div class="metric-item"><span class="metric-check">✓</span>Experience with unreleased titles under NDA</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Core Skills</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Character Voice Review</span>
+        <span class="skill-tag">Narrative Localization QA</span>
+        <span class="skill-tag">Style Guide Compliance</span>
+        <span class="skill-tag">Cross-language Review (JP/EN/ZH)</span>
+        <span class="skill-tag">Contextual QA</span>
+        <span class="skill-tag">Bug Reporting</span>
+        <span class="skill-tag">LQA</span>
+        <span class="skill-tag">IP Consistency</span>
+        <span class="skill-tag">Dev Build Testing</span>
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Google Sheets</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Professional Experience</div>
+      <div class="employment-item">
+        <div>
+          <div class="employment-title">Simplified Chinese Localization QA Specialist</div>
+          <div class="employment-company">Game Localization Company, Osaka · Part-time</div>
+        </div>
+        <div class="employment-period">2024 – Present</div>
+        <ul class="employment-bullets">
+          <li>Assigned as sole or primary Simplified Chinese reviewer across multiple commercial titles</li>
+          <li>Filed and tracked language issues via internal reporting system (Jira)</li>
+          <li>Collaborated with sub-leaders and project leads; provided cross-team support for Korean, Traditional Chinese, and Thai language groups</li>
+          <li>Conducted pre-release reviews and verification passes on corrected builds</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Credits</div>
+      <table class="credits">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Developer / Publisher</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SAROS</td>
+            <td>Sony Interactive Entertainment</td>
+            <td>Primary Simplified Chinese Reviewer</td>
+          </tr>
+          <tr>
+            <td>Romeo is a Deadman</td>
+            <td>Suda51 / Grasshopper Manufacture</td>
+            <td>Sole Main Scenario Reviewer</td>
+          </tr>
+          <tr>
+            <td>The Hundred Line: Last Defense Academy</td>
+            <td>Kazutaka Kodaka</td>
+            <td>Simplified Chinese Localization QA</td>
+          </tr>
+          <tr>
+            <td>Moomin (New Title)<br><span class="credit-note">Unreleased</span></td>
+            <td>Finnish IP</td>
+            <td>Sole Language Reviewer</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-label">Review Philosophy</div>
+      <div class="philosophy">
+        <ul class="philosophy-points">
+          <li>Faithful to character, not just to source text. A line can be technically accurate and still wrong if it doesn't sound like the person speaking it.</li>
+          <li>Player experience first. The question is never just "is this correct?" but "does this land the way the developer intended?"</li>
+          <li>Context over isolation. Character briefs, emotion cues, and live playthrough are as important as the text itself — issues that are invisible on a spreadsheet become obvious in motion.</li>
+          <li>Every issue needs a reason. A revision without a clear rationale isn't a revision — it's an opinion. I cite character documentation, brand references, or linguistic register when filing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Case Studies</div>
+
+      <div class="case">
+        <div class="case-project">SAROS · Sony Interactive Entertainment</div>
+        <h3>Two words. The same sentence.<br>A completely different character.</h3>
+        <p style="font-size:14px; color:var(--mid); line-height:1.7;">Early in the game, a commanding officer — defined by her unquestioned authority and intolerance of challenge — gives orders in her first on-screen scene.</p>
+
+        <div class="comparison">
+          <div class="comparison-row">
+            <span class="comparison-tag">Original</span>
+            <span>A和B，你们去做这个，这边<strong>让我和C来</strong>处理。</span>
+          </div>
+          <div class="comparison-row">
+            <span class="comparison-tag revised">Revised</span>
+            <span>A和B，你们去做这个，这边<strong>我和C会</strong>处理。</span>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-block">
+            <div class="case-block-label">The problem</div>
+            <p>让……来处理 ("let me handle it") carries a nuance of seeking consent or deferring — the opposite of this character's established voice. The phrasing softens a command into something closer to a request.</p>
+          </div>
+          <div class="case-block">
+            <div class="case-block-label">The argument</div>
+            <p>The revision was initially rejected: the client felt the original was clear enough. I pushed back citing the character brief directly — her defining trait is non-negotiable authority — and explained the specific register difference in Chinese. The revision was approved.</p>
+          </div>
+        </div>
+
+        <div class="outcome">Filed as a character voice issue. Escalated and approved after second review.</div>
+      </div>
+
+      <div class="case">
+        <div class="case-project">Romeo is a Deadman · Grasshopper Manufacture</div>
+        <h3>When the translation chain<br>is the root cause</h3>
+        <p style="font-size:14px; color:var(--mid); line-height:1.7;">The source was Japanese; Chinese translation was produced via an English pivot. The double-translation chain introduced meaning loss invisible to a reviewer working only from English.</p>
+
+        <div class="comparison">
+          <div class="comparison-row">
+            <span class="comparison-tag">Source (JA)</span>
+            <span>脈を診る — a traditional pulse-reading diagnostic</span>
+          </div>
+          <div class="comparison-row">
+            <span class="comparison-tag">Via English</span>
+            <span>Taking blood → 抽血</span>
+          </div>
+          <div class="comparison-row">
+            <span class="comparison-tag revised">Corrected</span>
+            <span>Restored to pulse-reading context appropriate to scene</span>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-block">
+            <div class="case-block-label">The problem</div>
+            <p>A culturally specific Japanese medical concept was flattened through English into a clinically different procedure. The Chinese translation inherited the English error without any signal that something had been lost.</p>
+          </div>
+          <div class="case-block">
+            <div class="case-block-label">Scope</div>
+            <p>This was a systemic issue, not an isolated case. The full main scenario required independent review to surface all instances where the pivot translation had introduced drift from the Japanese source.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-project">Moomin New Title · Unreleased</div>
+        <h3>Style-layer issues at scale:<br>when the whole translation is off-register</h3>
+        <p style="font-size:14px; color:var(--mid); line-height:1.7;">A narrative-only game with no gameplay mechanics — every experience the player has comes through visuals and dialogue. Translation quality is the product.</p>
+
+        <div class="case-body">
+          <div class="case-block">
+            <div class="case-block-label">Issues identified</div>
+            <p>Of issues filed: 47% were character voice / style mismatches (literary register, dialect vocabulary, translator additions absent from source). 37% were fluency issues (machine-translation quality, unnatural phrasing). 16% were standard errors.</p>
+          </div>
+          <div class="case-block">
+            <div class="case-block-label">Working method</div>
+            <p>Cross-referenced client character briefs, official brand Chinese references, in-game emotion cues per string, and live playthrough to catch contextual mismatches invisible in isolation.</p>
+          </div>
+        </div>
+
+        <div class="outcome">Note: specific dialogue examples are under NDA.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Languages</div>
+      <div class="lang-grid">
+        <div class="lang-item">
+          <div class="lang-name">Simplified Chinese</div>
+          <div class="lang-level">Native</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">Japanese</div>
+          <div class="lang-level">JLPT N1 · Professional working proficiency</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">English</div>
+          <div class="lang-level">Working proficiency</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Availability</div>
+      <div class="availability-grid">
+        <div class="avail-item">
+          <span class="avail-label">Type</span>
+          <span class="avail-value">Freelance · Contract · Remote</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">Time Zone</span>
+          <span class="avail-value">JST (UTC+9)</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">Capacity</span>
+          <span class="avail-value">8–15 hours/week</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">Rates</span>
+          <span class="avail-value">Available upon request</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">Services</span>
+          <span class="avail-value">Localization QA · Narrative Review · Chinese Language QA · Simplified Chinese Proofreading</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">Contact</span>
+          <span class="avail-value">layla.riku@gmail.com</span>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end en-content -->
+
+
+  <!-- ===== JAPANESE ===== -->
+  <div class="ja-content">
+
+    <header class="header">
+      <div class="header-label">ローカライズQAポートフォリオ</div>
+      <h1>簡体字中国語<br>ローカライズQAスペシャリスト</h1>
+      <div class="role">ナラティブLQA · キャラクターボイスレビュー · クロスランゲージQA（日/英/中）</div>
+      <div class="header-contact">
+        <span class="contact-name">陸 凌瀾</span>
+        <span class="contact-sep">·</span>
+        <span class="contact-email">layla.riku@gmail.com</span>
+      </div>
+      <div class="header-meta">
+        <div class="meta-item">
+          <span class="meta-label">対応言語</span>
+          <span class="meta-value">中 · 日 · 英</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">日本語</span>
+          <span class="meta-value">JLPT N1</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">拠点</span>
+          <span class="meta-value">大阪</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">クレジット</span>
+          <span class="meta-value">発売済み 3タイトル</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="section-label">プロフィール</div>
+      <p style="font-size:15px; line-height:1.9; color:var(--mid); max-width:640px;">大阪在住の簡体字中国語ローカライズQAスペシャリスト。ソニー・インタラクティブエンタテインメントタイトルを含む、物語主導型コンソールゲームのクレジット実績あり。キャラクターボイスの一貫性・スタイルガイド準拠・クロスランゲージレビュー（日→英→中）を専門とし、日本のローカライズ制作パイプラインに携わり、プロジェクトリードおよびクロスランゲージチームと協業した経験を持ちます。</p>
+    </section>
+
+    <section>
+      <div class="section-label">実績ハイライト</div>
+      <div class="metrics-grid">
+        <div class="metric-item"><span class="metric-check">✓</span>商業プロジェクト合計1,500件以上の言語問題を起票</div>
+        <div class="metric-item"><span class="metric-check">✓</span>SAROS（SIE）でチーム総起票数の85%以上を担当</div>
+        <div class="metric-item"><span class="metric-check">✓</span>ロミオ・イズ・ア・デッドマンのメインシナリオ全文を単独でレビュー</div>
+        <div class="metric-item"><span class="metric-check">✓</span>ソニー・インタラクティブエンタテインメントタイトルにクレジット</div>
+        <div class="metric-item"><span class="metric-check">✓</span>小高和剛・須田剛一監督作品にクレジット</div>
+        <div class="metric-item"><span class="metric-check">✓</span>日本語・英語・中国語クロスランゲージレビュー対応</div>
+        <div class="metric-item"><span class="metric-check">✓</span>キャラクターボイス・ナラティブトーン専門</div>
+        <div class="metric-item"><span class="metric-check">✓</span>NDA対象の未発売タイトル対応経験あり</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">スキル</div>
+      <div class="skills-grid">
+        <span class="skill-tag">キャラクターボイスレビュー</span>
+        <span class="skill-tag">ナラティブローカライズQA</span>
+        <span class="skill-tag">スタイルガイド準拠</span>
+        <span class="skill-tag">クロスランゲージレビュー（日/英/中）</span>
+        <span class="skill-tag">コンテキストQA</span>
+        <span class="skill-tag">バグレポート作成</span>
+        <span class="skill-tag">LQA</span>
+        <span class="skill-tag">IP整合性管理</span>
+        <span class="skill-tag">開発ビルドテスト</span>
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Googleスプレッドシート</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">職務経歴</div>
+      <div class="employment-item">
+        <div>
+          <div class="employment-title">簡体字中国語ローカライズQAスペシャリスト</div>
+          <div class="employment-company">ゲームローカライズ会社・大阪 · パートタイム</div>
+        </div>
+        <div class="employment-period">2024年〜現在</div>
+        <ul class="employment-bullets">
+          <li>複数の商業タイトルにて、簡体字中国語の単独または主担当レビュアーとしてアサイン</li>
+          <li>社内レポートシステム（Jira）を通じた言語問題の起票・管理</li>
+          <li>サブリーダー・プロジェクトリーダーと連携。韓国語・繁体字中国語・タイ語グループへのクロスチームサポートも担当</li>
+          <li>発売前レビューおよび修正済みビルドの検証パスを実施</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">クレジット実績</div>
+      <table class="credits">
+        <thead>
+          <tr>
+            <th>タイトル</th>
+            <th>デベロッパー / パブリッシャー</th>
+            <th>担当ロール</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SAROS</td>
+            <td>ソニー・インタラクティブエンタテインメント</td>
+            <td>簡体字中国語主担当レビュアー</td>
+          </tr>
+          <tr>
+            <td>ロミオ・イズ・ア・デッドマン</td>
+            <td>須田剛一 / グラスホッパー・マニファクチュア</td>
+            <td>メインシナリオ単独審校</td>
+          </tr>
+          <tr>
+            <td>HUNDRED LINE -最終防衛学園-</td>
+            <td>小高和剛</td>
+            <td>簡体字中国語ローカライズQA</td>
+          </tr>
+          <tr>
+            <td>ムーミン（新作）<br><span class="credit-note">未発売</span></td>
+            <td>フィンランドIP</td>
+            <td>単独言語レビュアー</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-label">レビューの考え方</div>
+      <div class="philosophy">
+        <ul class="philosophy-points">
+          <li>キャラクターに忠実に、原文に忠実なだけでなく。技術的に正確でも、そのキャラクターらしくなければ正しい訳とは言えません。</li>
+          <li>プレイヤー体験を最優先に。「正しいか」だけでなく、「デベロッパーの意図通りに伝わるか」を常に問います。</li>
+          <li>テキストを孤立して見ない。キャラクター資料・感情キュー・実機プレイは、テキストと同じくらい重要な判断材料です。スプレッドシート上では見えない問題が、実際の動きの中では明確になります。</li>
+          <li>すべての修正案に根拠を。理由のない修正は意見に過ぎません。起票時には必ずキャラクター資料・ブランド参照・言語レジスターの観点から根拠を示します。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">ケーススタディ</div>
+
+      <div class="case">
+        <div class="case-project">SAROS · ソニー・インタラクティブエンタテインメント</div>
+        <h3>2文字の違いで、<br>キャラクターが別人になる</h3>
+        <p style="font-size:14px; color:var(--mid); line-height:1.7;">ゲーム序盤、権威への挑戦を嫌い、命令は絶対という性格の隊長キャラクターが、初登場シーンで指示を出す場面。</p>
+
+        <div class="comparison">
+          <div class="comparison-row">
+            <span class="comparison-tag">修正前</span>
+            <span>A和B，你们去做这个，这边<strong>让我和C来</strong>处理。</span>
+          </div>
+          <div class="comparison-row">
+            <span class="comparison-tag revised">修正後</span>
+            <span>A和B，你们去做这个，这边<strong>我和C会</strong>处理。</span>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-block">
+            <div class="case-block-label">問題点</div>
+            <p>中国語において「让……来处理」は同意を求めるニュアンスを帯びる表現です。このキャラクターの「一切を自分が決める」という性格と真逆の語感になっており、命令が依頼に聞こえてしまいます。</p>
+          </div>
+          <div class="case-block">
+            <div class="case-block-label">折衝の経緯</div>
+            <p>クライアントのPDから「原文でも意味は通じる」と一度却下されましたが、キャラクター資料を根拠に再度説明。中国語における語気の差異を具体的に示し、最終的に修正案が承認されました。</p>
+          </div>
+        </div>
+
+        <div class="outcome">キャラクターボイス問題として起票。二次確認を経て承認。</div>
+      </div>
+
+      <div class="case">
+        <div class="case-project">ロミオ・イズ・ア・デッドマン · グラスホッパー・マニファクチュア</div>
+        <h3>翻訳チェーンそのものが<br>問題の根本原因だった</h3>
+        <p style="font-size:14px; color:var(--mid); line-height:1.7;">原文は日本語、翻訳は日本語→英語→簡体字中国語という経路で制作。英語を介することで、中国語話者には発見困難な意味のズレが生じていました。</p>
+
+        <div class="comparison">
+          <div class="comparison-row">
+            <span class="comparison-tag">原文（日）</span>
+            <span>脈を診る（東洋医学の診断行為）</span>
+          </div>
+          <div class="comparison-row">
+            <span class="comparison-tag">英語経由</span>
+            <span>Taking blood → 抽血（採血）</span>
+          </div>
+          <div class="comparison-row">
+            <span class="comparison-tag revised">修正後</span>
+            <span>シーンの文脈に即した脈診の表現に修正</span>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-block">
+            <div class="case-block-label">問題点</div>
+            <p>日本語固有の文化的概念が英語を通じて別の医療行為に置き換わり、中国語翻訳はその誤りを引き継いでいました。英語テキストだけを見ていると、何かが失われていることに気づけません。</p>
+          </div>
+          <div class="case-block">
+            <div class="case-block-label">対応範囲</div>
+            <p>これは個別の誤りではなく構造的な問題でした。メインシナリオ全文を単独でレビューし、日→英の過程で生じたズレを全件洗い出しました。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-project">ムーミン新作 · 未発売</div>
+        <h3>翻訳全体がキャラクターから<br>外れているとき</h3>
+        <p style="font-size:14px; color:var(--mid); line-height:1.7;">ゲームメカニクスを持たない純粋な物語体験型ゲーム。プレイヤーが受け取るすべては映像とセリフのみ。翻訳品質がそのままゲーム体験の質になります。</p>
+
+        <div class="case-body">
+          <div class="case-block">
+            <div class="case-block-label">検出した問題</div>
+            <p>起票した修正案の内訳：47%がキャラクターボイス・スタイル不一致（文語体成語の多用、方言表現の混入、原文にない内容の追加など）。37%が不自然な表現（機械翻訳的な語感、理解困難な文）。16%が基本的な誤り。</p>
+          </div>
+          <div class="case-block">
+            <div class="case-block-label">作業方法</div>
+            <p>クライアント提供のキャラクター資料・公式ブランドの中国語参照資料・テキスト単位の感情キュー・実機プレイを組み合わせ、単体では見えないコンテキストのズレを検出しました。</p>
+          </div>
+        </div>
+
+        <div class="outcome">※具体的なセリフ内容はNDAの対象です。</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">言語能力</div>
+      <div class="lang-grid">
+        <div class="lang-item">
+          <div class="lang-name">簡体字中国語</div>
+          <div class="lang-level">母語</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">日本語</div>
+          <div class="lang-level">JLPT N1 · ビジネス実務レベル</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">英語</div>
+          <div class="lang-level">実務使用可能レベル</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">稼働情報</div>
+      <div class="availability-grid">
+        <div class="avail-item">
+          <span class="avail-label">契約形態</span>
+          <span class="avail-value">フリーランス · 業務委託 · リモート</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">タイムゾーン</span>
+          <span class="avail-value">JST（UTC+9）</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">稼働時間</span>
+          <span class="avail-value">週8〜15時間</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">料金</span>
+          <span class="avail-value">お問い合わせください</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">対応業務</span>
+          <span class="avail-value">ローカライズQA · ナラティブレビュー · 中国語言語QA · 簡体字中国語校正</span>
+        </div>
+        <div class="avail-item">
+          <span class="avail-label">連絡先</span>
+          <span class="avail-value">layla.riku@gmail.com</span>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end ja-content -->
+
+</div>
+
+<script>
+function showLang(lang) {
+  document.querySelectorAll('.en-content, .ja-content').forEach(el => el.classList.remove('visible'));
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelector('.' + lang + '-content').classList.add('visible');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
